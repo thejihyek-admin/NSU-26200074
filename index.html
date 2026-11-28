@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>나라장터 발주계획 대시보드</title>
+  <meta name="description" content="조달데이터허브 나라장터 발주계획 내역(2026년 1~10월)을 조회·분석하는 대시보드 웹앱">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="data/orders.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- 레퍼런스의 하프톤(점묘) 질감 -->
+      <pattern id="halftone" width="5" height="5" patternUnits="userSpaceOnUse">
+        <circle cx="2.5" cy="2.5" r="1.05" fill="#fff" fill-opacity=".42"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="주 메뉴">
+      <a class="brand" href="#/dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 19V9m5.3 10V5m5.4 14v-7M20 19v-4" /></svg>
+        </span>
+        <span class="brand-text">발주<b>Lens</b></span>
+      </a>
+      <div class="source-pill" title="데이터 출처">
+        <span class="source-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </span>
+        <span>나라장터 발주계획</span>
+      </div>
+      <nav class="nav">
+        <a href="#/dashboard" data-route="dashboard">
+          <span class="nav-ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="3.5"/><rect x="13" y="4" width="7" height="7" rx="3.5"/><rect x="4" y="13" width="7" height="7" rx="3.5"/><rect x="13" y="13" width="7" height="7" rx="3.5"/></svg></span>
+          <span>대시보드</span>
+        </a>
+        <a href="#/search" data-route="search">
+          <span class="nav-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg></span>
+          <span>발주계획 조회</span>
+        </a>
+        <a href="#/about" data-route="about">
+          <span class="nav-ico"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7z"/><path d="M14 4v4h4M10 13h5M10 16.5h5"/></svg></span>
+          <span>데이터 안내</span>
+        </a>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="muted">원자료</span>
+        <span id="foot-count">불러오는 중…</span>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <header class="topbar">
+        <h1 class="crumb"><span class="crumb-dim">나라장터 발주계획</span> / <span id="page-title">대시보드</span></h1>
+        <div class="topbar-meta" id="topbar-meta"></div>
+      </header>
+
+      <div id="loading" class="loading" role="status">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>발주계획 124,771건을 불러오는 중입니다…</p>
+      </div>
+
+      <section id="view-dashboard" class="view" hidden></section>
+      <section id="view-search" class="view" hidden></section>
+      <section id="view-about" class="view" hidden></section>
+    </main>
+  </div>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="drawer" class="drawer" aria-label="발주계획 상세" hidden></aside>
+</body>
+</html>
